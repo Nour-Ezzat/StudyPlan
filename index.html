@@ -1029,9 +1029,9 @@
             <tr>
               <td><strong>Machine Design</strong></td>
               <td>السبت 2/1</td>
-              <td>207 صفحة</td>
+              <td>196 صفحة</td>
               <td><span class="guide-days-1">الخميس 31/12 + الجمعة 1/1</span></td>
-              <td>ماشي بنفس ترتيب الـ Study Order (12 خطوة من ص 6 لحد ص 207): الخميس (خطوات 1–4: Power Screw، المسائل المحلولة، الـ Threads، والوصلات) والجمعة (خطوات 5–12: الرسم، مكبس اليد، فاينل يناير 2026، المشاريع، المذاكرة الخفيفة، والمراجعة الأخيرة) — وكل خطوة جواها صفحات الملف وكتاب المحاضرات وكتاب التمارين.</td>
+              <td>ماشي بنفس ترتيب الـ Study Order (12 خطوة من ص 6 لحد ص 196): الخميس (خطوات 1–6: Power Screw، المثالين المحلولين، الـ Threads، الوصلات، الرسم، ومكبس اليد) والجمعة (خطوات 7–12: فاينل يناير 2026، المشاريع، المذاكرة الخفيفة، والمراجعة الأخيرة) — وكل خطوة جواها صفحات الملف وكتاب المحاضرات وكتاب التمارين.</td>
             </tr>
             <tr>
               <td><strong>Law</strong></td>
@@ -1077,13 +1077,13 @@
     const STORAGE_KEY = 'nour_finals_planner_v7';
     const SETTINGS_KEY = 'nour_finals_settings_v7';
     const THEME_KEY = 'nour_finals_theme_v4';
-    const PLAN_PATCH_ID = 'md_plan_2026_12_31_v6_study_order';
+    const PLAN_PATCH_ID = 'md_plan_2026_12_31_v7_final_6x6';
     const START_DATE = '2026-12-23';
     const END_DATE = '2027-01-19';
 
     const SUBJECTS = {
       measurements: { id: 'measurements', name: 'Measurements',    fullName: 'Mechatronics Measurements',   exam: '2026-12-26', color: '#0ea5e9', guidePages: 121, revLabel: 'مراجعة: يوم واحد (25/12)' },
-      machine:      { id: 'machine',      name: 'Machine Design',  fullName: 'Machine Design',              exam: '2027-01-02', color: '#f97316', guidePages: 207, revLabel: 'خطة 12 خطوة بالترتيب (31/12–1/1)' },
+      machine:      { id: 'machine',      name: 'Machine Design',  fullName: 'Machine Design',              exam: '2027-01-02', color: '#f97316', guidePages: 196, revLabel: '6 خطوات 31/12 + 6 خطوات 1/1' },
       law:          { id: 'law',          name: 'Law',             fullName: 'Professional Practice & Law', exam: '2027-01-05', color: '#a855f7', guidePages: 62,  revLabel: 'مراجعة: يوم واحد (4/1)' },
       digital:      { id: 'digital',      name: 'Digital CAD',     fullName: 'CAD for Digital Circuits',    exam: '2027-01-09', color: '#10b981', guidePages: 93,  revLabel: 'مراجعة: يومين (7/1–8/1)' },
       vibration:    { id: 'vibration',    name: 'Vibration',       fullName: 'Mechanical Vibration',        exam: '2027-01-12', color: '#ef4444', guidePages: 69,  revLabel: 'مراجعة: يوم هادئ (11/1)' },
@@ -1103,8 +1103,8 @@
       '2026-12-24': { tag: 'استكمال هادئ • 6 مهام (L5–L8 + S4–S5)', type: 'light' },
       '2026-12-25': { tag: '🌟 يوم المراجعة الواحد — Measurements', type: 'review' },
       '2026-12-26': { tag: '🎯 امتحان Measurements', type: 'exam', blocked: true },
-      '2026-12-31': { tag: 'خطة Machine Design بالترتيب (خطوات 1–4: Power Screw + Threads + الوصلات)', type: 'light' },
-      '2027-01-01': { tag: '🌟 استكمال + المراجعة الأخيرة (خطوات 5–12: الرسم + المكبس + الفاينل + المشاريع)', type: 'review' },
+      '2026-12-31': { tag: 'Machine Design بالترتيب (خطوات 1–6: Power Screw + Threads + الوصلات + الرسم + مكبس اليد)', type: 'light' },
+      '2027-01-01': { tag: '🌟 استكمال + المراجعة الأخيرة (خطوات 7–12: فاينل 2026 + المشاريع + مذاكرة خفيفة + المراجعة)', type: 'review' },
       '2027-01-02': { tag: '🎯 امتحان Machine Design + بداية Law خفيفة', type: 'exam' },
       '2027-01-04': { tag: '🌟 يوم المراجعة الواحد — Law', type: 'review' },
       '2027-01-05': { tag: '🎯 امتحان Law + بداية Digital CAD', type: 'exam' },
@@ -1169,9 +1169,9 @@
 
       // =====================================================
       // 2. Machine Design (Exam: Saturday 2027-01-02)
-      //    Exact 12-step Study Order (pages 6–207, no estimated times)
+      //    Exact 12-step Study Order (pages 6–196, 6 today + 6 tomorrow, no estimated times)
       // =====================================================
-      // الخميس 31/12 — خطوات 1–4 (Power Screw + Threads + الوصلات)
+      // الخميس 31/12 — خطوات 1–6
       {
         id: 'md_o1', subject: 'machine', date: '2026-12-31',
         title: '1. تصميم الـ power screw والـ nut والموتور',
@@ -1183,80 +1183,80 @@
         id: 'md_o2', subject: 'machine', date: '2026-12-31',
         title: '2. مسائل الـ power screw المحلولة',
         priority: 'لازم',
-        note: 'المثالين اللي الدكتور يقصدهم الأول، وبعدهم الـ 6 مسائل التانية بحلها.',
-        refs: { guide: '23–31', ex: '57–63' }
+        note: 'المثالين المحلولين في الكتاب الصغير، اللي الدكتور يقصدهم. حل قبل ما تقرا الحل.',
+        refs: { guide: '23–24', ex: '57–60' }
       },
       {
         id: 'md_o3', subject: 'machine', date: '2026-12-31',
         title: '3. الـ threads: الشرح كامل والمسائل المحلولة',
         priority: 'لازم',
         note: 'المصطلحات والأنواع بسرعة، والتركيز على حالات التحميل. وبعدها حل الأمثلة الأربعة قبل ما تقرا الحل.',
-        refs: { guide: '33–81', lec: '136–160', ex: '45–51، 53–56' }
+        refs: { guide: '26–70', lec: '136–160', ex: '45–51' }
       },
       {
         id: 'md_o4', subject: 'machine', date: '2026-12-31',
         title: '4. الوصلات',
         priority: 'لازم',
         note: 'ارسم كل وصلة مرتين: مرة وانت باصص، ومرة من غير ما تبص.',
-        refs: { guide: '83–92', ex: '165–170، 182، 184' }
+        refs: { guide: '72–81', ex: '165–170، 182، 184' }
       },
-
-      // الجمعة 1/1 — خطوات 5–12 (الرسم + مكبس اليد + فاينل 2026 + المشاريع + مذاكرة خفيفة + المراجعة الأخيرة)
       {
-        id: 'md_o5', subject: 'machine', date: '2027-01-01',
+        id: 'md_o5', subject: 'machine', date: '2026-12-31',
         title: '5. الـ assembly والـ working drawing',
         priority: 'لازم',
         note: 'افهم الخطوات وتوزيع الدرجات، وارسم العمود والجلبة بإيدك.',
-        refs: { guide: '94–112', lec: '68، 69، 89، 100–105', ex: '95' }
+        refs: { guide: '83–101', lec: '68، 69، 89، 100–105', ex: '95' }
       },
       {
-        id: 'md_o6', subject: 'machine', date: '2027-01-01',
+        id: 'md_o6', subject: 'machine', date: '2026-12-31',
         title: '6. مكبس اليد كامل',
         priority: 'لازم',
         note: 'حسابات + assembly + working drawing لكل جزء. ارسم الـ assembly والـ spindle والـ nut بإيدك.',
-        refs: { guide: '114–127', lec: '174، 177', ex: '136' }
+        refs: { guide: '103–116', lec: '174، 177', ex: '136' }
       },
+
+      // الجمعة 1/1 — خطوات 7–12
       {
         id: 'md_o7', subject: 'machine', date: '2027-01-01',
         title: '7. فاينل يناير 2026 كامل',
         priority: 'لازم',
         note: 'حله لوحدك بالوقت، وبعدها قارن الحسابات والرسم.',
-        refs: { guide: '129–134', lec: 'مفتوح', ex: 'مفتوح' }
+        refs: { guide: '118–123', lec: 'مفتوح', ex: 'مفتوح' }
       },
       {
         id: 'md_o8', subject: 'machine', date: '2027-01-01',
         title: '8. الجاك والمكبس أبو 4 أعمدة',
         priority: 'مهم',
         note: 'الفرق عن مكبس اليد: الـ thrust bearing، واتجاه الشفة.',
-        refs: { guide: '136–151', lec: '174، 177', ex: '133–135' }
+        refs: { guide: '125–140', lec: '174، 177', ex: '133–135' }
       },
       {
         id: 'md_o9', subject: 'machine', date: '2027-01-01',
         title: '9. الـ clamps والـ vice',
         priority: 'مهم',
         note: 'هنا الـ nut ساعات بتبقى الجسم نفسه، والدراع بيتزحلق.',
-        refs: { guide: '153–170', lec: '173، 177', ex: '134، 152، 153' }
+        refs: { guide: '142–159', lec: '173، 177', ex: '134، 152، 153' }
       },
       {
         id: 'md_o10', subject: 'machine', date: '2027-01-01', flexible: true,
         title: '10. الـ puller والـ valve والوعاء',
         priority: 'لو فاضل وقت',
         note: 'اقرا الحسابات، وبص على الـ assembly وقول كل جزء بيعمل إيه.',
-        refs: { guide: '172–191', lec: '170، 177', ex: '142، 156، 193' }
+        refs: { guide: '161–180', lec: '170، 177', ex: '142، 156، 193' }
       },
       {
         id: 'md_o11', subject: 'machine', date: '2027-01-01',
         title: '11. مذاكرة خفيفة',
         priority: 'مهم',
         note: 'زي ما الدكتور قال: ذاكرهم من غير تركيز كبير.',
-        refs: { guide: '193–198', lec: '33–77، 78–92' }
+        refs: { guide: '182–187', lec: '33–77، 78–92' }
       },
       {
         id: 'md_o12', subject: 'machine', date: '2027-01-01', isReview: true,
         title: '12. المراجعة الأخيرة',
         priority: 'لازم',
         note: 'بالليل قبل الامتحان: الجداول، والقوانين، والـ checklist.',
-        refs: { guide: '200–207', lec: 'sticky notes', ex: 'sticky notes' }
+        refs: { guide: '189–196', lec: 'sticky notes', ex: 'sticky notes' }
       },
 
       // =====================================================
@@ -1506,8 +1506,8 @@
     function getDayCapacity(dateIso) {
       if (dateIso === '2026-12-23') return 7; // Measurements Wed
       if (dateIso === '2026-12-24') return 6; // Measurements Thu
-      if (dateIso === '2026-12-31') return 5; // Machine Design Thu (steps 1–4)
-      if (dateIso === '2027-01-01') return 8; // Machine Design Fri (steps 5–12)
+      if (dateIso === '2026-12-31') return 6; // Machine Design Thu (steps 1–6)
+      if (dateIso === '2027-01-01') return 6; // Machine Design Fri (steps 7–12)
       return 6;
     }
 
@@ -1973,7 +1973,7 @@
     document.getElementById('rebalanceBtn').addEventListener('click', rebalanceTasks);
 
     document.getElementById('exportBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify({ version: 'v12', autoCarryEnabled: state.autoCarryEnabled, tasks: state.tasks }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ version: 'v13', autoCarryEnabled: state.autoCarryEnabled, tasks: state.tasks }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
