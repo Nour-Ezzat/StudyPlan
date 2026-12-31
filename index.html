@@ -622,6 +622,64 @@
       border: none;
     }
 
+    .priority-must {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .priority-imp {
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .priority-opt {
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+    }
+
+    .task-refs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 7px;
+    }
+
+    .ref-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ref-chip .ref-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .ref-chip.ref-guide {
+      border-color: rgba(56, 189, 248, 0.35);
+      background: var(--info-soft);
+    }
+
+    .ref-chip.ref-lec {
+      border-color: rgba(168, 85, 247, 0.35);
+      background: var(--purple-soft);
+    }
+
+    .ref-chip.ref-ex {
+      border-color: rgba(34, 197, 94, 0.35);
+      background: var(--success-soft);
+    }
+
     .task-actions {
       display: flex;
       align-items: center;
@@ -871,8 +929,9 @@
         <span class="legend-key"><span class="key-pill">→</span> تقديم ليوم سابق</span>
         <span class="legend-key"><span class="key-pill">←</span> ترحيل ليوم تالٍ</span>
         <span class="legend-key"><span class="key-pill">×</span> حذف المهمة</span>
-        <span class="legend-key">🌟 مراجعة Study Guide</span>
-        <span class="legend-key">🎥 فيديو</span>
+        <span class="legend-key">🔴 لازم / 🟡 مهم / ⚪ لو فاضل وقت</span>
+        <span class="legend-key">📄 الملف • 📘 المحاضرات • 📗 التمارين</span>
+        <span class="legend-key">🌟 مراجعة</span>
         <span class="legend-key">🔹 مرنة</span>
       </div>
       <span>الحفظ تلقائي على المتصفح</span>
@@ -971,8 +1030,8 @@
               <td><strong>Machine Design</strong></td>
               <td>السبت 2/1</td>
               <td>207 صفحة</td>
-              <td><span class="guide-days-1">خطة الـ 3 أيام (30/12–1/1)</span></td>
-              <td>كل الـ 13 فيديو على 1x (10 د. ياسر + 3 د. محمد) مع كل الشيتات والتمارين كاملة: الأربعاء 30/12 (Threaded + بداية Power Screws)، الخميس 31/12 (Power Screws + Fits + Design Considerations + السكاشن والرسم)، والجمعة 1/1 (شابتر 1 + المشاريع المرنة + المراجعة الكاملة).</td>
+              <td><span class="guide-days-1">الخميس 31/12 + الجمعة 1/1</span></td>
+              <td>ماشي بنفس ترتيب الـ Study Order (12 خطوة من ص 6 لحد ص 207): الخميس (خطوات 1–4: Power Screw، المسائل المحلولة، الـ Threads، والوصلات) والجمعة (خطوات 5–12: الرسم، مكبس اليد، فاينل يناير 2026، المشاريع، المذاكرة الخفيفة، والمراجعة الأخيرة) — وكل خطوة جواها صفحات الملف وكتاب المحاضرات وكتاب التمارين.</td>
             </tr>
             <tr>
               <td><strong>Law</strong></td>
@@ -1018,13 +1077,13 @@
     const STORAGE_KEY = 'nour_finals_planner_v7';
     const SETTINGS_KEY = 'nour_finals_settings_v7';
     const THEME_KEY = 'nour_finals_theme_v4';
-    const PLAN_PATCH_ID = 'md_plan_2026_12_30_v3';
+    const PLAN_PATCH_ID = 'md_plan_2026_12_31_v6_study_order';
     const START_DATE = '2026-12-23';
     const END_DATE = '2027-01-19';
 
     const SUBJECTS = {
       measurements: { id: 'measurements', name: 'Measurements',    fullName: 'Mechatronics Measurements',   exam: '2026-12-26', color: '#0ea5e9', guidePages: 121, revLabel: 'مراجعة: يوم واحد (25/12)' },
-      machine:      { id: 'machine',      name: 'Machine Design',  fullName: 'Machine Design',              exam: '2027-01-02', color: '#f97316', guidePages: 207, revLabel: 'خطة 3 أيام (30/12–1/1) • 13 فيديو' },
+      machine:      { id: 'machine',      name: 'Machine Design',  fullName: 'Machine Design',              exam: '2027-01-02', color: '#f97316', guidePages: 207, revLabel: 'خطة 12 خطوة بالترتيب (31/12–1/1)' },
       law:          { id: 'law',          name: 'Law',             fullName: 'Professional Practice & Law', exam: '2027-01-05', color: '#a855f7', guidePages: 62,  revLabel: 'مراجعة: يوم واحد (4/1)' },
       digital:      { id: 'digital',      name: 'Digital CAD',     fullName: 'CAD for Digital Circuits',    exam: '2027-01-09', color: '#10b981', guidePages: 93,  revLabel: 'مراجعة: يومين (7/1–8/1)' },
       vibration:    { id: 'vibration',    name: 'Vibration',       fullName: 'Mechanical Vibration',        exam: '2027-01-12', color: '#ef4444', guidePages: 69,  revLabel: 'مراجعة: يوم هادئ (11/1)' },
@@ -1044,10 +1103,8 @@
       '2026-12-24': { tag: 'استكمال هادئ • 6 مهام (L5–L8 + S4–S5)', type: 'light' },
       '2026-12-25': { tag: '🌟 يوم المراجعة الواحد — Measurements', type: 'review' },
       '2026-12-26': { tag: '🎯 امتحان Measurements', type: 'exam', blocked: true },
-      '2026-12-28': { tag: 'الأساسيات + شيت 1 و 2 (مكتمل ✅)', type: 'rest' },
-      '2026-12-30': { tag: 'تقفيل Threaded + بداية Power Screws (5:54 فيديو على 1x)', type: 'light' },
-      '2026-12-31': { tag: 'Power Screws + Fits + Design Considerations + الرسم (7:03 فيديو على 1x)', type: 'light' },
-      '2027-01-01': { tag: '🌟 شابتر 1 + المشاريع + المراجعة الشاملة — Machine Design', type: 'review' },
+      '2026-12-31': { tag: 'خطة Machine Design بالترتيب (خطوات 1–4: Power Screw + Threads + الوصلات)', type: 'light' },
+      '2027-01-01': { tag: '🌟 استكمال + المراجعة الأخيرة (خطوات 5–12: الرسم + المكبس + الفاينل + المشاريع)', type: 'review' },
       '2027-01-02': { tag: '🎯 امتحان Machine Design + بداية Law خفيفة', type: 'exam' },
       '2027-01-04': { tag: '🌟 يوم المراجعة الواحد — Law', type: 'review' },
       '2027-01-05': { tag: '🎯 امتحان Law + بداية Digital CAD', type: 'exam' },
@@ -1111,59 +1168,96 @@
       { id: 'm15', subject: 'measurements', date: '2026-12-25', isReview: true, title: 'مراجعة Formula Sheet & Checklist + جدول Type J', note: 'ص 118–120 (تثبيت القوانين والـ 5 نقاط الأساسية قبل الامتحان)' },
 
       // =====================================================
-      // 2. Machine Design (Exam: 2027-01-02)
-      //    3-Day Rescue Plan (Wed 30/12 – Fri 1/1)
-      //    All 13 videos at 1x (10 Dr. Yasser + 3 Dr. Mohamed) + all sheets & exercises
-      //    Projects marked flexible on Fri 1/1 (review by sight if time gets tight)
+      // 2. Machine Design (Exam: Saturday 2027-01-02)
+      //    Exact 12-step Study Order (pages 6–207, no estimated times)
       // =====================================================
-      // الاثنين 28/12 (الأجزاء الأساسية — محفوظة بحالة الإنجاز بتاعتك)
-      { id: 'md1',  subject: 'machine', date: '2026-12-28', title: 'المحاضرة 1، Introduction & Materials', note: 'الدكتور ص 5–19 و 41–45' },
-      { id: 'md2',  subject: 'machine', date: '2026-12-28', title: 'الكتاب شابتر 1 و 2 (سريع)', note: 'ص 1–32' },
-      { id: 'md3',  subject: 'machine', date: '2026-12-28', title: 'شيت 1: Stress Revision', note: 'الحل في الملف ص 122–125' },
-      { id: 'md4',  subject: 'machine', date: '2026-12-28', title: 'شيت 2: Combined & Principal Stresses', note: 'الحل في الملف ص 126–130' },
+      // الخميس 31/12 — خطوات 1–4 (Power Screw + Threads + الوصلات)
+      {
+        id: 'md_o1', subject: 'machine', date: '2026-12-31',
+        title: '1. تصميم الـ power screw والـ nut والموتور',
+        priority: 'لازم',
+        note: 'ابدأ بالخطوات الخمسة، وبعدها الشرح الكامل من الكتاب والمحاضرة.',
+        refs: { guide: '6–21', lec: '161–177', ex: '57، 61' }
+      },
+      {
+        id: 'md_o2', subject: 'machine', date: '2026-12-31',
+        title: '2. مسائل الـ power screw المحلولة',
+        priority: 'لازم',
+        note: 'المثالين اللي الدكتور يقصدهم الأول، وبعدهم الـ 6 مسائل التانية بحلها.',
+        refs: { guide: '23–31', ex: '57–63' }
+      },
+      {
+        id: 'md_o3', subject: 'machine', date: '2026-12-31',
+        title: '3. الـ threads: الشرح كامل والمسائل المحلولة',
+        priority: 'لازم',
+        note: 'المصطلحات والأنواع بسرعة، والتركيز على حالات التحميل. وبعدها حل الأمثلة الأربعة قبل ما تقرا الحل.',
+        refs: { guide: '33–81', lec: '136–160', ex: '45–51، 53–56' }
+      },
+      {
+        id: 'md_o4', subject: 'machine', date: '2026-12-31',
+        title: '4. الوصلات',
+        priority: 'لازم',
+        note: 'ارسم كل وصلة مرتين: مرة وانت باصص، ومرة من غير ما تبص.',
+        refs: { guide: '83–92', ex: '165–170، 182، 184' }
+      },
 
-      // الأربعاء 30/12 — تقفيل Threaded + بداية Power Screws (11 مهمة • 5:54 فيديو على 1x)
-      { id: 'md_y1', subject: 'machine', date: '2026-12-30', isVideo: true, title: 'فيديو د. ياسر: Design of Threads — Lec 1 Part 1 (28:16)', note: 'Ch. 7 Threaded Joints-1 • على 1x' },
-      { id: 'md_y2', subject: 'machine', date: '2026-12-30', isVideo: true, title: 'فيديو د. ياسر: Design of Threads — Lec 1 Part 2 (25:43)', note: 'Ch. 7 Threaded Joints-1 • على 1x' },
-      { id: 'md_y3', subject: 'machine', date: '2026-12-30', isVideo: true, title: 'فيديو د. ياسر: Design of Threads — Lec 2 Part 1 (43:02)', note: 'Ch. 7 Threaded Joints-2 • على 1x' },
-      { id: 'md_y4', subject: 'machine', date: '2026-12-30', isVideo: true, title: 'فيديو د. ياسر: Design of Threads — Lec 2 Part 2 (31:45)', note: 'Ch. 7 Threaded Joints-2 • على 1x' },
-      { id: 'md5',   subject: 'machine', date: '2026-12-30', title: 'Threaded محاضرة 1 (من غير فيديو)', note: 'الدكتور ص 154–178' },
-      { id: 'md6',   subject: 'machine', date: '2026-12-30', isVideo: true, title: 'فيديو د. محمد: Threaded Lec 2 (1:41:00)', note: 'الدكتور من ص 179 • على 1x' },
-      { id: 'md7',   subject: 'machine', date: '2026-12-30', isVideo: true, title: 'فيديو د. محمد: Threaded Lec 3 (55:00)', note: 'الدكتور لحد ص 205 • على 1x' },
-      { id: 'md8',   subject: 'machine', date: '2026-12-30', title: 'الكتاب شابتر 7 (Threaded Joints)', note: 'ص 136–160' },
-      { id: 'md10',  subject: 'machine', date: '2026-12-30', title: 'سكشن Threaded Summary', note: 'قوانين وأفكار السكشن' },
-      { id: 'md11',  subject: 'machine', date: '2026-12-30', title: 'التمارين شابتر 2 (17 مسألة)', note: 'الحل في الملف ص 74–87' },
-      { id: 'md12',  subject: 'machine', date: '2026-12-30', isVideo: true, title: 'فيديو د. محمد: Power Screws (1:09:00)', note: 'الدكتور ص 210–245 • على 1x' },
-
-      // الخميس 31/12 — Power Screws + Fits + Design Considerations + السكاشن والرسم (17 مهمة • 7:03 فيديو على 1x)
-      { id: 'md_y5',  subject: 'machine', date: '2026-12-31', isVideo: true, title: 'فيديو د. ياسر: Power Screws (1:33:26)', note: 'Ch. 8 Power Screws • على 1x' },
-      { id: 'md13',   subject: 'machine', date: '2026-12-31', title: 'الكتاب شابتر 8 (Power Screws)', note: 'ص 161–177' },
-      { id: 'md14',   subject: 'machine', date: '2026-12-31', title: 'التمارين شابتر 3 (6 مسائل)', note: 'الحل في الملف ص 98–103' },
-      { id: 'md21',   subject: 'machine', date: '2026-12-31', title: 'مشروع Hand Screw Press', note: 'الملف ص 151–158' },
-      { id: 'md_y6',  subject: 'machine', date: '2026-12-31', isVideo: true, title: 'فيديو د. ياسر: Tolerances and Fits - 1 (44:18)', note: 'Ch. 4 Tolerances and Fits • على 1x' },
-      { id: 'md_y7',  subject: 'machine', date: '2026-12-31', isVideo: true, title: 'فيديو د. ياسر: Tolerances and Fits - 2 (1:26:44)', note: 'Ch. 4 Tolerances and Fits • على 1x' },
-      { id: 'md_y8',  subject: 'machine', date: '2026-12-31', isVideo: true, title: 'فيديو د. ياسر: Tolerances and Fits - 3 (58:02)', note: 'Ch. 4 Tolerances and Fits • على 1x' },
-      { id: 'md18',   subject: 'machine', date: '2026-12-31', title: 'المحاضرة 3، Fits & Drawing', note: 'الدكتور ص 93–148' },
-      { id: 'md19',   subject: 'machine', date: '2026-12-31', title: 'الكتاب شابتر 4 (Fits & Tolerances)', note: 'ص 78–105' },
-      { id: 'md20',   subject: 'machine', date: '2026-12-31', title: 'التمارين شابتر 5 (12 مسألة)', note: 'الحل في الملف ص 50–58' },
-      { id: 'md_y9',  subject: 'machine', date: '2026-12-31', isVideo: true, title: 'فيديو د. ياسر: Design Considerations 1 (1:09:35)', note: 'Ch. 3 Design Considerations • على 1x' },
-      { id: 'md_y10', subject: 'machine', date: '2026-12-31', isVideo: true, title: 'فيديو د. ياسر: Design Considerations 2 (1:11:00)', note: 'Ch. 3 Design Considerations • على 1x' },
-      { id: 'md9',    subject: 'machine', date: '2026-12-31', title: 'Design Considerations جزء 1 و 2 (الدكتور)', note: 'الدكتور ص 20–39 و ص 51–84' },
-      { id: 'md23',   subject: 'machine', date: '2026-12-31', title: 'الكتاب شابتر 3، Design Considerations', note: 'ص 33–77' },
-      { id: 'md15',   subject: 'machine', date: '2026-12-31', title: 'سكشن MA + Lever Punch Press', note: 'الملف ص 117–119' },
-      { id: 'md16',   subject: 'machine', date: '2026-12-31', title: 'سكشن Two-Sheave Hook', note: 'الملف ص 120–121' },
-      { id: 'md22',   subject: 'machine', date: '2026-12-31', title: 'رسم بإيدك: Assembly & Working Drawings', note: 'الملف ص 105–115' },
-
-      // الجمعة 1/1 — شابتر 1 + المشاريع (مرنة) + المراجعة الكاملة (9 مهام)
-      { id: 'md24', subject: 'machine', date: '2027-01-01', title: 'التمارين شابتر 1 (20 مسألة)', note: 'الحل في الملف ص 131–149' },
-      { id: 'md25', subject: 'machine', date: '2027-01-01', flexible: true, title: 'مشاريع الـ Power screw', note: 'الملف 8.11، 8.12، 8.13، 8.15، 8.20، 8.21، 8.23، 8.25 — (لو الوقت ضاق تكتفي بالمراجعة بالنظر)' },
-      { id: 'md26', subject: 'machine', date: '2027-01-01', flexible: true, title: 'باقي المشاريع', note: 'الملف ص 162–192 — (لو الوقت ضاق تكتفي بالمراجعة بالنظر)' },
-      { id: 'md27', subject: 'machine', date: '2027-01-01', isReview: true, title: 'مكبس 1 طن بوقت ومن غير ما تبصي على الحل', note: 'الملف ص 159–160' },
-      { id: 'md28', subject: 'machine', date: '2027-01-01', isReview: true, title: 'الامتحانات السابقة', note: 'الملف ص 194–203' },
-      { id: 'md29', subject: 'machine', date: '2027-01-01', isReview: true, title: 'مراجعة سريعة لـ Threaded و Power Screws و Fits', note: 'الملف ص 36–103' },
-      { id: 'md30', subject: 'machine', date: '2027-01-01', isReview: true, title: 'النوتس المهمة', note: 'الملف ص 8–9' },
-      { id: 'md31', subject: 'machine', date: '2027-01-01', isReview: true, title: 'القوانين والـ checklist', note: 'الملف ص 205–207' },
-      { id: 'md32', subject: 'machine', date: '2027-01-01', isReview: true, title: 'تجهيز الشنطة والكتابين، والنوم بدري', note: 'الأدوات + كتاب المحاضرات + كتاب التمارين 🎒' },
+      // الجمعة 1/1 — خطوات 5–12 (الرسم + مكبس اليد + فاينل 2026 + المشاريع + مذاكرة خفيفة + المراجعة الأخيرة)
+      {
+        id: 'md_o5', subject: 'machine', date: '2027-01-01',
+        title: '5. الـ assembly والـ working drawing',
+        priority: 'لازم',
+        note: 'افهم الخطوات وتوزيع الدرجات، وارسم العمود والجلبة بإيدك.',
+        refs: { guide: '94–112', lec: '68، 69، 89، 100–105', ex: '95' }
+      },
+      {
+        id: 'md_o6', subject: 'machine', date: '2027-01-01',
+        title: '6. مكبس اليد كامل',
+        priority: 'لازم',
+        note: 'حسابات + assembly + working drawing لكل جزء. ارسم الـ assembly والـ spindle والـ nut بإيدك.',
+        refs: { guide: '114–127', lec: '174، 177', ex: '136' }
+      },
+      {
+        id: 'md_o7', subject: 'machine', date: '2027-01-01',
+        title: '7. فاينل يناير 2026 كامل',
+        priority: 'لازم',
+        note: 'حله لوحدك بالوقت، وبعدها قارن الحسابات والرسم.',
+        refs: { guide: '129–134', lec: 'مفتوح', ex: 'مفتوح' }
+      },
+      {
+        id: 'md_o8', subject: 'machine', date: '2027-01-01',
+        title: '8. الجاك والمكبس أبو 4 أعمدة',
+        priority: 'مهم',
+        note: 'الفرق عن مكبس اليد: الـ thrust bearing، واتجاه الشفة.',
+        refs: { guide: '136–151', lec: '174، 177', ex: '133–135' }
+      },
+      {
+        id: 'md_o9', subject: 'machine', date: '2027-01-01',
+        title: '9. الـ clamps والـ vice',
+        priority: 'مهم',
+        note: 'هنا الـ nut ساعات بتبقى الجسم نفسه، والدراع بيتزحلق.',
+        refs: { guide: '153–170', lec: '173، 177', ex: '134، 152، 153' }
+      },
+      {
+        id: 'md_o10', subject: 'machine', date: '2027-01-01', flexible: true,
+        title: '10. الـ puller والـ valve والوعاء',
+        priority: 'لو فاضل وقت',
+        note: 'اقرا الحسابات، وبص على الـ assembly وقول كل جزء بيعمل إيه.',
+        refs: { guide: '172–191', lec: '170، 177', ex: '142، 156، 193' }
+      },
+      {
+        id: 'md_o11', subject: 'machine', date: '2027-01-01',
+        title: '11. مذاكرة خفيفة',
+        priority: 'مهم',
+        note: 'زي ما الدكتور قال: ذاكرهم من غير تركيز كبير.',
+        refs: { guide: '193–198', lec: '33–77، 78–92' }
+      },
+      {
+        id: 'md_o12', subject: 'machine', date: '2027-01-01', isReview: true,
+        title: '12. المراجعة الأخيرة',
+        priority: 'لازم',
+        note: 'بالليل قبل الامتحان: الجداول، والقوانين، والـ checklist.',
+        refs: { guide: '200–207', lec: 'sticky notes', ex: 'sticky notes' }
+      },
 
       // =====================================================
       // 3. Professional Practice & Law (Exam: 2027-01-05)
@@ -1291,7 +1385,7 @@
       } catch (e) {}
 
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
+        const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nour_finals_planner_v6');
         if (saved) {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed.tasks) && parsed.tasks.length > 0) {
@@ -1299,13 +1393,22 @@
               state.tasks = parsed.tasks;
               return;
             }
-            // Smart one-time migration: keep all non-Machine-Design progress, custom tasks,
-            // AND preserve done status of any Machine Design tasks already completed (e.g., md1–md4)
-            const oldMdDone = new Set(parsed.tasks.filter(t => t.subject === 'machine' && t.done).map(t => t.id));
-            const preserved = parsed.tasks.filter(t => t.subject !== 'machine' || String(t.id).startsWith('custom_'));
+            // Smart one-time migration:
+            // 1) Preserve ALL tasks of other subjects (Measurements, Law, Digital, Vibration, Micro) with exact progress
+            // 2) Preserve ALL custom tasks
+            // 3) Preserve EVERY already-completed Machine Design task (done === true) so nothing studied is ever lost!
+            // 4) Replace only UNFINISHED old Machine Design tasks with the new 12-step Study Order
+            const newMdIds = new Set(INITIAL_TASKS.filter(t => t.subject === 'machine').map(t => t.id));
+            const doneNewMdIds = new Set(parsed.tasks.filter(t => t.subject === 'machine' && t.done && newMdIds.has(t.id)).map(t => t.id));
+            const preserved = parsed.tasks.filter(t => {
+              if (t.subject !== 'machine') return true;
+              if (String(t.id).startsWith('custom_')) return true;
+              if (t.done && !newMdIds.has(t.id)) return true; // Keep every old Machine Design task she already finished!
+              return false;
+            });
             const freshMD = INITIAL_TASKS.filter(t => t.subject === 'machine').map(t => ({
               ...t,
-              done: oldMdDone.has(t.id),
+              done: doneNewMdIds.has(t.id),
               carriedFrom: null
             }));
             state.tasks = [...preserved, ...freshMD];
@@ -1403,9 +1506,8 @@
     function getDayCapacity(dateIso) {
       if (dateIso === '2026-12-23') return 7; // Measurements Wed
       if (dateIso === '2026-12-24') return 6; // Measurements Thu
-      if (dateIso === '2026-12-30') return 11; // Machine Design Wed (with videos)
-      if (dateIso === '2026-12-31') return 17; // Machine Design Thu (with videos)
-      if (dateIso === '2027-01-01') return 9;  // Machine Design Fri (final + review)
+      if (dateIso === '2026-12-31') return 5; // Machine Design Thu (steps 1–4)
+      if (dateIso === '2027-01-01') return 8; // Machine Design Fri (steps 5–12)
       return 6;
     }
 
@@ -1497,8 +1599,36 @@
       return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
     }
 
+    function formatRefVal(v) {
+      if (v === 'مفتوح' || v === 'sticky notes') return v;
+      return `ص ${v}`;
+    }
+
+    function renderRefsHTML(refs) {
+      if (!refs) return '';
+      const chips = [];
+      if (refs.guide) {
+        chips.push(`<span class="ref-chip ref-guide">📄 <span class="ref-label">الملف:</span> ${escapeHtml(formatRefVal(refs.guide))}</span>`);
+      }
+      if (refs.lec) {
+        chips.push(`<span class="ref-chip ref-lec">📘 <span class="ref-label">كتاب المحاضرات:</span> ${escapeHtml(formatRefVal(refs.lec))}</span>`);
+      }
+      if (refs.ex) {
+        chips.push(`<span class="ref-chip ref-ex">📗 <span class="ref-label">كتاب التمارين:</span> ${escapeHtml(formatRefVal(refs.ex))}</span>`);
+      }
+      return chips.length ? `<div class="task-refs">${chips.join('')}</div>` : '';
+    }
+
     function createTaskHTML(task, showDateBadge = false) {
       const sub = SUBJECTS[task.subject] || SUBJECTS.measurements;
+      let priorityBadge = '';
+      if (task.priority === 'لازم') {
+        priorityBadge = '<span class="meta-badge priority-must">🔴 لازم</span>';
+      } else if (task.priority === 'مهم') {
+        priorityBadge = '<span class="meta-badge priority-imp">🟡 مهم</span>';
+      } else if (task.priority) {
+        priorityBadge = `<span class="meta-badge priority-opt">⚪ ${escapeHtml(task.priority)}</span>`;
+      }
       return `
         <div class="task-item ${task.done ? 'done' : ''} ${task.isReview ? 'is-review-task' : ''}">
           <div class="task-left">
@@ -1508,8 +1638,10 @@
             <div class="task-content">
               <div class="task-title">${escapeHtml(task.title)}</div>
               ${task.note ? `<div class="task-note">${escapeHtml(task.note)}</div>` : ''}
+              ${renderRefsHTML(task.refs)}
               <div class="task-badges">
                 <span class="sub-badge" style="background:${sub.color}">${sub.name}</span>
+                ${priorityBadge}
                 ${task.isReview ? '<span class="meta-badge review-badge">🌟 مراجعة Study Guide</span>' : ''}
                 ${task.isVideo ? '<span class="meta-badge video-badge">🎥 فيديو محاضرة</span>' : ''}
                 ${task.flexible ? '<span class="meta-badge flex-badge">🔹 مرنة</span>' : ''}
@@ -1841,7 +1973,7 @@
     document.getElementById('rebalanceBtn').addEventListener('click', rebalanceTasks);
 
     document.getElementById('exportBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify({ version: 'v9', autoCarryEnabled: state.autoCarryEnabled, tasks: state.tasks }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ version: 'v12', autoCarryEnabled: state.autoCarryEnabled, tasks: state.tasks }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
